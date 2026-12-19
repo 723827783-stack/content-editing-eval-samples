@@ -6,6 +6,13 @@
 > 说明：以下为自拟练习题与练习稿（部分人物情境为虚构），用于展示工作方法；**不是已发布的商业作品或客户交付**。AI 工具只用于辅助检索/整理，最终修改与判断由本人核对。
 > 岗位方向：中文文案编辑、内容校对、AI 文本评测、大模型问答评分、短视频/传媒内容脚本。
 
+## 作品索引（一个链接看全部）
+- 在线作品集：https://723827783-stack.github.io/content-editing-eval-samples/
+- 文章1（AI Agent 止损清单）：https://723827783-stack.github.io/content-editing-eval-samples/writing/agent-job-hunt.html
+- 文章2（VertEx 读后）：https://723827783-stack.github.io/content-editing-eval-samples/writing/vertex-explainer.html
+- PDF 作品集：https://723827783-stack.github.io/content-editing-eval-samples/portfolio.pdf
+
+
 ## 目录
 1. 文案编辑与校对（带修改说明）—— 样例1
 2. 同义改写与适用场景 —— 样例2

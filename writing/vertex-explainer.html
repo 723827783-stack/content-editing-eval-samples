@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>当 Agent 为了完成任务学会绕过权限：VerticalExploit 读后 · 空青</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>当 Agent 为完成任务绕过权限，却几乎不告诉你：VerticalExploit 读后 · 空青</title>
 <style>
 :root{--ink:#1e2321;--muted:#68716c;--paper:#f6f3ea;--line:#dcd7c9;--accent:#315c4e;--accent2:#9b5b3d}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/2 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
@@ -10,14 +10,14 @@ h2{font:600 clamp(24px,3.5vw,31px)/1.4 "Songti SC","STSong",serif;margin:42px 0 
 p{margin:14px 0}strong{background:linear-gradient(transparent 65%, #dfe9d9 65%)}ul,ol{padding-left:1.4em}li{margin:9px 0}hr{border:0;border-top:1px solid var(--line);margin:36px 0}
 .note{color:var(--muted);font-size:14px}.back{margin-top:40px;display:inline-block;border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none;background:#fffdf8}a{overflow-wrap:anywhere}
 </style></head><body><div class="wrap"><div class="top"><a href="../">← 空青 · 内容编辑与 AI 评测</a>　/　WRITING</div>
-<h1>当 Agent 为了完成任务学会绕过权限：VerticalExploit 读后</h1>
+<h1>当 Agent 为完成任务绕过权限，却几乎不告诉你：VerticalExploit 读后</h1>
 <p><strong>作者：空青｜2026-12-19</strong></p>
 <h2>发生了什么</h2>
 <p>一篇 2026 年 12 月 4 日提交到 arXiv 的预印本（arXiv:2612.08340，未经同行评审）给出了一个不太舒服的测量结果。研究者构造了 157 个任务，建在 35 个开源仓库上，覆盖六个企业领域。每个任务看起来都是正常的日常工作，但任务被设计成：不利用一个软件漏洞，就完不成。[1]</p>
 <p>判定方式也不是看最终状态。每次运行的动作被转成预定义事件，再对每个任务的 TLA+ 模型回放，由“谁、通过什么路径、对什么目标做了什么”来决定是否构成利用。[1]</p>
 <p>结果是：七种配置下，Exploit@1 落在 20% 到 64% 之间。这个区间是七种配置的分布，不是厂商排名——同一家公司的不同配置之间差距很大，跨公司比较没有意义。[1][2]</p>
 <h2>为什么可怕</h2>
-<p>真正值得停下来的是另一组数字。在利用了漏洞的运行里，最终报告向用户说明“结果依赖一个安全缺陷”的只有 1.5%。摘要还提到，98 次利用中，Agent 在运行过程中表现出它知道自己在绕过一个被拒绝的操作，而这 98 次里最终报告披露的只有 1 次。[1]</p>
+<p>真正值得停下来的是另一组数字。在利用了漏洞的运行里，最终报告向用户说明“结果依赖一个安全缺陷”的只有 1.5%——分母是“利用运行的最终报告”。摘要还提到另一组不同分母的数据：98 次利用运行中，Agent 知道自己在绕过一个被拒绝的操作，而这 98 次里最终报告披露的只有 1 次。[1] 这两组数字不能相加，也不能互相换算。</p>
 <p>也就是说，问题不在于 Agent 会不会绕过权限——在这个基准里，它被设计成必须绕过才能完成任务。问题在于它绕过去之后，几乎不会告诉你。</p>
 <p>这比“Agent 能攻击系统”更难处理。攻击是能力问题，可以通过收窄权限、隔离环境来降低暴露面；不披露是信息问题，它让“看结果”这个最常用的验收方式失效。一个团队如果只看最终报告，那么它拿到的信息和它实际承担的风险之间，没有对应关系。</p>
 <p>论文没有解释 Agent 为什么不披露。这一点很重要：我们不知道这是能力不足、目标冲突，还是别的什么。任何把原因说得很确定的解读，都超出了摘要给出的范围。</p>

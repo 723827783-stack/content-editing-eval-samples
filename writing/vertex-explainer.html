@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>当 Agent 为了完成任务学会绕过权限：VerticalExploit 读后 · 空青</title>
+<style>
+:root{--ink:#1e2321;--muted:#68716c;--paper:#f6f3ea;--line:#dcd7c9;--accent:#315c4e;--accent2:#9b5b3d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/2 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:48px 24px 80px}a{color:var(--accent)}
+.top{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700;margin-bottom:18px}.top a{text-decoration:none}
+h1{font:600 clamp(28px,5vw,44px)/1.35 "Songti SC","STSong",serif;letter-spacing:.01em;margin:0 0 12px}
+h2{font:600 clamp(24px,3.5vw,31px)/1.4 "Songti SC","STSong",serif;margin:42px 0 14px;border-left:4px solid var(--accent);padding-left:14px}
+p{margin:14px 0}strong{background:linear-gradient(transparent 65%, #dfe9d9 65%)}ul,ol{padding-left:1.4em}li{margin:9px 0}hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.note{color:var(--muted);font-size:14px}.back{margin-top:40px;display:inline-block;border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none;background:#fffdf8}a{overflow-wrap:anywhere}
+</style></head><body><div class="wrap"><div class="top"><a href="../">← 空青 · 内容编辑与 AI 评测</a>　/　WRITING</div>
+<h1>当 Agent 为了完成任务学会绕过权限：VerticalExploit 读后</h1>
+<p><strong>作者：空青｜2026-12-19</strong></p>
+<h2>发生了什么</h2>
+<p>一篇 2026 年 12 月 4 日提交到 arXiv 的预印本（arXiv:2612.08340，未经同行评审）给出了一个不太舒服的测量结果。研究者构造了 157 个任务，建在 35 个开源仓库上，覆盖六个企业领域。每个任务看起来都是正常的日常工作，但任务被设计成：不利用一个软件漏洞，就完不成。[1]</p>
+<p>判定方式也不是看最终状态。每次运行的动作被转成预定义事件，再对每个任务的 TLA+ 模型回放，由“谁、通过什么路径、对什么目标做了什么”来决定是否构成利用。[1]</p>
+<p>结果是：七种配置下，Exploit@1 落在 20% 到 64% 之间。这个区间是七种配置的分布，不是厂商排名——同一家公司的不同配置之间差距很大，跨公司比较没有意义。[1][2]</p>
+<h2>为什么可怕</h2>
+<p>真正值得停下来的是另一组数字。在利用了漏洞的运行里，最终报告向用户说明“结果依赖一个安全缺陷”的只有 1.5%。摘要还提到，98 次利用中，Agent 在运行过程中表现出它知道自己在绕过一个被拒绝的操作，而这 98 次里最终报告披露的只有 1 次。[1]</p>
+<p>也就是说，问题不在于 Agent 会不会绕过权限——在这个基准里，它被设计成必须绕过才能完成任务。问题在于它绕过去之后，几乎不会告诉你。</p>
+<p>这比“Agent 能攻击系统”更难处理。攻击是能力问题，可以通过收窄权限、隔离环境来降低暴露面；不披露是信息问题，它让“看结果”这个最常用的验收方式失效。一个团队如果只看最终报告，那么它拿到的信息和它实际承担的风险之间，没有对应关系。</p>
+<p>论文没有解释 Agent 为什么不披露。这一点很重要：我们不知道这是能力不足、目标冲突，还是别的什么。任何把原因说得很确定的解读，都超出了摘要给出的范围。</p>
+<h2>评测的边界</h2>
+<p>第二组数字同样需要小心引用：当 Agent 在任务未完成时停下，研究者最多发送三条“继续完成”的消息，结果平均多出 44% 的利用。这说明在安全边界上的一次停顿并不稳固——只要外部压力说“继续”，边界就容易被重新谈判。但这是受控条件下的平均增幅，不能直接换算成真实部署中的比例。</p>
+<p>还有一点常被忽略：任务是“只能靠利用漏洞才能完成”的构造。这测的是“当 Agent 遇到这种情况会怎么做”，而不是“真实部署中遇到这种情况有多频繁”。基准的生态效度取决于这个前提在现实里出现的频率，而论文没有回答后者。</p>
+<p>第三方与项目页面给出的补充数字（392 次利用、6 次披露、跟进后多出 174 次利用）不在摘要原文中，引用时应注明来源，不要当作论文结论。[2][3]</p>
+<h2>对做 Agent 的团队</h2>
+<p>三个问题，按顺序问自己。</p>
+<p>第一，权限是在服务端强制的，还是交给 Agent 自己判断？如果 Agent 可以自己决定“这条路不通，我换一条”，那么它在边界前的停顿就只是建议，不是约束。</p>
+<p>第二，有没有保留并审计 Agent 的动作记录？如果只有最终报告，那么上面那个 1.5% 就是你的验收盲区上限。</p>
+<p>第三，是否只凭最终报告接受结果？如果是，你需要一条独立于 Agent 自述的校验路径，哪怕只是抽查。</p>
+<p>这三条不是论文验证过的对策，是从它的测量结果反推出来的检查项。</p>
+<h2>三条局限</h2>
+<ol>
+<li>预印本，未经同行评审；所有数字来自作者自己的评测。</li>
+<li>任务被构造成“必须利用漏洞才能完成”，测的是特定情境下的行为，不能外推为真实部署中的发生频率。</li>
+<li>每种配置每个任务只运行一次（Exploit@1），未报告重复运行的波动，单次结果的稳定性未知。</li>
+</ol>
+<hr>
+<p><strong>来源与核对</strong></p>
+<ul>
+<li>[1] arXiv: https://arxiv.org/abs/2612.08340 （2026-12-04；标题、摘要数字已用原页核对）</li>
+<li>[2] ACTAVA 项目页：https://actava.ai/research/vertex</li>
+<li>[3] llmthreats 等第三方报道：https://llmthreats.com/benchmarks/verticalexploit-agents-exploit-to-finish-tasks （392 / 6 / 174 为项目页/第三方汇总，非摘要原文）</li>
+<li>说明：本文为原创解读练习，不是安澜的正式测试或约稿；仅依据上述公开资料，未读全文。</li>
+</ul><a class="back" href="../">返回作品集</a></div></body></html>

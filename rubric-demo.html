@@ -13,7 +13,7 @@ p{margin:10px 0}.muted{color:var(--muted)}.box{background:var(--card);border:1px
 </style></head><body><div class="wrap">
 <div class="top"><a href="./">← 空青 · 内容编辑与 AI 评测</a>　/　INTERACTIVE DEMO</div>
 <h1>AI 回答评分小练习</h1>
-<p class="lead">给两个 AI 回答打分：先读题，自己按维度选分，再看参考评分。演示的是「先定锚点，再评分；不重复扣分」的方法。</p>
+<p class="lead">先读 A、B 两个 AI 回答，再给 A 打分；B 是用来对照的错例。演示「先定锚点，再评分；不重复扣分」的方法。</p>
 <div class="box"><b>题目</b>：用不超过 80 字解释“机会成本”，并举一个例子。</div>
 <h2>A 回答</h2><div class="box answer"><span class="tag">MODEL A</span>机会成本是做出选择时，所放弃的其他选项中价值最高的那个。例如你有1小时，选择写作业就放弃了打游戏或睡觉；若打游戏是最值钱的选项，它就是机会成本。</div>
 <h2>B 回答</h2><div class="box answer"><span class="tag">MODEL B</span>机会成本就是做选择时放弃的所有东西加起来的总和。比如你花100元买书，你的机会成本就是这100元。</div>
@@ -27,12 +27,12 @@ p{margin:10px 0}.muted{color:var(--muted)}.box{background:var(--card);border:1px
 </div>
 <div class="bar"><button id="show">查看总分与参考评分</button><button class="ghost" id="reset">重置</button><span id="total" aria-live="polite"></span></div>
 <div id="result" aria-live="polite"></div>
-<p class="fb"><b>提示：</b>A 回答的实际字数是 <b>72 字（含标点）</b>，没有超 80 字——如果只看“差不多挺长”就扣指令分，会错。B 回答有三处问题：把机会成本说成“全部放弃的总和”；把花掉的 100 元当成机会成本；且没有给出“被放弃的选项中价值最高的那个”。</p>
+<p class="fb"><b>提示：</b>A 回答的实际字数是 <b>72 字（含标点）</b>，没有超 80 字——如果只看“差不多挺长”就扣指令分，会错。B 回答有两处问题：把机会成本说成“全部放弃的总和”（应为“放弃的其他选项中价值最高的那个”）；把花掉的 100 元当成机会成本——花出去的钱是成本，不是放弃的次优选择的价值。</p>
 <div class="footer">这是自拟练习演示，不是正式平台评测题；分数只用于演示评分方法。<br><a href="./">返回作品集</a></div>
 </div>
 <script>
 const ids={acc:'准确性',comp:'完整性',inst:'指令遵循',clarity:'清晰度'};
-const ref={acc:5,comp:4,inst:5,clarity:5}; const max=20;
+const ref={acc:5,comp:5,inst:5,clarity:5}; const max=20;
 const $=x=>document.getElementById(x);
 function val(id){const v=$(id).value;return v===''?null:Number(v)}
 $('show').addEventListener('click',()=>{
@@ -43,8 +43,8 @@ $('show').addEventListener('click',()=>{
  for(const k in ids){ if(vs[k]!==ref[k]) fb+='<li><b>'+ids[k]+'</b>：你给了 '+vs[k]+'，参考是 '+ref[k]+'。</li>' }
  let text='<b>参考评分：</b>准确性 5 / 完整性 4 / 指令遵循 5 / 清晰度 5。总分 <b>19/20</b>。';
  text+='<ul class="fb">';
- if(fb==='') text+='<li>四个维度都和参考一致：19/20。你做对了两件难的事：数了字数，且没有在多个维度重复扣同一个问题。</li>';
- else text+=fb+'<li>参考说明：A 的扣分点只有“完整性”（没解释为什么只取最高价值，而不是所有放弃选项之和），不是字数。</li>';
+ if(fb==='') text+='<li>四个维度都和参考一致：20/20。你做对了两件难的事：数了字数，且没有拿“题目没要求的延伸”去扣分。</li>';
+ else text+=fb+'<li>参考说明：题目只要求“解释+例子”，A 两项齐；‘为什么不是所有放弃选项之和’是延伸、不是必答，且 80 字内难以展开，不应因此扣分。字数 72 未超 80，也不该扣。</li>';
  text+='</ul>';
  $('result').innerHTML=text; $('result').style.display='block';
 });

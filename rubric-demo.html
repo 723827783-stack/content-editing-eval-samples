@@ -41,7 +41,7 @@ $('show').addEventListener('click',()=>{
  const sum=Object.values(vs).reduce((a,b)=>a+b,0); $('total').textContent='你的总分：'+sum+' / '+max;
  let fb='';
  for(const k in ids){ if(vs[k]!==ref[k]) fb+='<li><b>'+ids[k]+'</b>：你给了 '+vs[k]+'，参考是 '+ref[k]+'。</li>' }
- let text='<b>参考评分：</b>准确性 5 / 完整性 4 / 指令遵循 5 / 清晰度 5。总分 <b>19/20</b>。';
+ let text='<b>参考评分：</b>准确性 5 / 完整性 5 / 指令遵循 5 / 清晰度 5。总分 <b>20/20</b>。';
  text+='<ul class="fb">';
  if(fb==='') text+='<li>四个维度都和参考一致：20/20。你做对了两件难的事：数了字数，且没有拿“题目没要求的延伸”去扣分。</li>';
  else text+=fb+'<li>参考说明：题目只要求“解释+例子”，A 两项齐；‘为什么不是所有放弃选项之和’是延伸、不是必答，且 80 字内难以展开，不应因此扣分。字数 72 未超 80，也不该扣。</li>';

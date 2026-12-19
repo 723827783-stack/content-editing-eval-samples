@@ -11,6 +11,7 @@
 - 文章1（AI Agent 止损清单）：https://723827783-stack.github.io/content-editing-eval-samples/writing/agent-job-hunt.html
 - 文章2（VertEx 读后）：https://723827783-stack.github.io/content-editing-eval-samples/writing/vertex-explainer.html
 - PDF 作品集：https://723827783-stack.github.io/content-editing-eval-samples/portfolio.pdf
+- 互动小练习（AI 回答评分）：https://723827783-stack.github.io/content-editing-eval-samples/rubric-demo.html
 
 
 ## 目录

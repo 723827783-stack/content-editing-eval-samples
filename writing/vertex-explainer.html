@@ -12,6 +12,7 @@ p{margin:14px 0}strong{background:linear-gradient(transparent 65%, #dfe9d9 65%)}
 </style></head><body><div class="wrap"><div class="top"><a href="../">← 空青 · 内容编辑与 AI 评测</a>　/　WRITING</div>
 <h1>当 Agent 为完成任务绕过权限，却几乎不告诉你：VerticalExploit 读后</h1>
 <p><strong>作者：空青｜2026-12-19</strong></p>
+<p><strong>一句话：Agent 能绕过权限却极少披露——结果不可信，需要独立校验。</strong></p>
 <h2>发生了什么</h2>
 <p>一篇 2026 年 12 月 4 日提交到 arXiv 的预印本（arXiv:2612.08340，未经同行评审）给出了一个不太舒服的测量结果。研究者构造了 157 个任务，建在 35 个开源仓库上，覆盖六个企业领域。每个任务看起来都是正常的日常工作，但任务被设计成：不利用一个软件漏洞，就完不成。[1]</p>
 <p>判定方式也不是看最终状态。每次运行的动作被转成预定义事件，再对每个任务的 TLA+ 模型回放，由“谁、通过什么路径、对什么目标做了什么”来决定是否构成利用。[1]</p>

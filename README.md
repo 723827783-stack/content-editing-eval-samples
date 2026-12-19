@@ -1,3 +1,5 @@
+> 在线版作品集：https://723827783-stack.github.io/content-editing-eval-samples/
+
 # 空青 · 内容编辑 / AI评测 能力样例包
 
 > 更新时间：2026-12-19 18:50
